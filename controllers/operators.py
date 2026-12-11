@@ -13,6 +13,7 @@ class ADDONNAME_OT_create_cube(Operator):
     """Operator to create a primitive cube in the scene."""
     bl_idname = "addonname.create_cube"
     bl_label = "Create cube"
+    bl_options = {"REGISTER", "UNDO"}
 
     def execute(self, context):
         mesh.primitive_cube_add()
