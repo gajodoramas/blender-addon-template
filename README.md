@@ -5,7 +5,7 @@
 Structured starting point for developing **Blender** add-ons.
 
 ## Set Up Instructions
-This guide shows how to set up a custom scripts folder so you can reload your add-on without restarting **Blender**.
+This guide shows how to set up a custom scripts folder so you can reload your add-on with **Reload Scripts** without restarting **Blender**.
 
 1. **Open preferences**:
     Open **Blender** preferences by pressing `Ctrl + ,` or going to `Edit → Preferences` in the **Blender** topbar menu.
@@ -21,16 +21,24 @@ This guide shows how to set up a custom scripts folder so you can reload your ad
 3. **Save preferences**:
     Save your preferences so the settings persist between **Blender** sessions.
 
-5. **Refresh local add-ons**:
+4. **Refresh local add-ons**:
     Refresh local add-ons. Your add-on should now appear in the list for enabling/disabling.
-    Reload your add-on during development by refreshing local add-ons again with no need to restart Blender.
+    Refreshing only rescans the scripts folders and re-reads `bl_info`; it does not reload Python code. To apply code changes during development, use **Reload Scripts** instead (see [Reloading During Development](#reloading-during-development)).
 
     ![Set Up Instruction Image][blender_addon_03]
 
-6. **Activate the addon**:
+5. **Activate the addon**:
     Search for your add-on and activate it.
     
     ![Set Up Instruction Image][blender_addon_04]
+
+## Reloading During Development
+After editing `__init__.py` or any submodule (e.g. `controllers/operators.py`, `views/panels.py`), run **Reload Scripts** from the Scripting workspace (or search for it with `F3`) — no need to restart **Blender**.
+
+**Reload Scripts** unregisters the add-on, reloads `__init__.py`, and calls `register()` again. Before registering, `register()` reloads every submodule of the package, dependencies first (for example `controllers/operators.py` before `views/panels.py`, which imports from it), so code changes take effect immediately.
+
+> [!NOTE]
+> **Refresh Local** is not enough to reload code changes: it only rescans the scripts folders and re-reads `bl_info` from `__init__.py`, without executing or reloading any code. Use it when you add or remove an add-on so **Blender** notices it, and use **Reload Scripts** to apply edits.
 
 ## Custom Scripts Directory Structure
 Here’s an example of how your custom scripts directory might be organized when adding **Blender** add-ons.
